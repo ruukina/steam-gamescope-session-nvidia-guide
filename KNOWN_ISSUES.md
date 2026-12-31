@@ -4,12 +4,8 @@
 
 ## Steam does not show the desktop mode performance monitor inside gamescope
 
-Steam does not run the performance monitor of desktop mode inside gamescope. This is
-also the case in a gamescope session when only `-gamepadui` is set, because Steam then
-runs Big Picture in desktop mode. If you need a performance display, add `-steamos3`
-and use the performance overlay of SteamOS mode.
-
-- **Condition:** Steam runs inside gamescope.
+- **Condition:** Steam runs inside gamescope. This is also the case in a gamescope session
+  when only `-gamepadui` is set, because Steam then runs Big Picture in desktop mode.
 - **Symptom:** The desktop mode performance monitor does not appear even when it is
   turned on. Its position and item settings have no effect either.
 - **Cause:** The desktop mode performance monitor is drawn by `gameoverlayui`, an
@@ -42,13 +38,9 @@ and use the performance overlay of SteamOS mode.
   `mangohud` package. `mangoapp` is started by `gamescope-session-git` when the session
   starts, not by Steam. `mangohud` is an optional dependency of `gamescope-session-git`,
   so you have to install it yourself.
-- **Solution:** Install the gamescope session and `mangohud`.
-
-  ```
-  yay -S gamescope-session-git gamescope-session-steam-git mangohud
-  ```
-
-  Log out, then choose the `Steam Big Picture` session on the login screen to run Steam.
+- **Solution:** Install `mangohud` and run Steam in a gamescope session. The session then
+  starts `mangoapp` as well, and the overlay appears. See the
+  [guide](README.md#preparation) for the steps.
 
 ## The SteamOS mode performance overlay is always at the top left
 
@@ -66,7 +58,8 @@ and use the performance overlay of SteamOS mode.
 - **Symptom:** "Switch to Desktop" is shown in the power menu, but choosing it does not
   end Steam or the session.
 - **Cause:** Steam seems to handle this request only in SteamOS mode.
-- **Solution:** Run Steam with `-gamepadui -steamos3`.
+- **Solution:** Run Steam with `-gamepadui -steamos3`. SteamOS mode handles this request, so
+  the problem does not occur.
 
 ## Steam installs its update again when switching between a gamescope session and the desktop
 
@@ -99,8 +92,8 @@ and use the performance overlay of SteamOS mode.
   - Shader caches may be downloaded again unnecessarily after you switch.
 - **Cause:** Desktop mode keeps Proton data (`compatdata`) and shader caches
   (`shadercache`) on the drive where the game is installed, while SteamOS mode keeps them
-  on the drive where Steam is installed. Shader caches seem to be downloaded again because
-  Steam does not track their versions separately for each location.
+  on the drive where Steam is installed. Shader caches are downloaded again because Steam
+  records only one version of them for each game, regardless of the location.
 - **How to check:** `steamapps/compatdata` on the drive where Steam is installed and on
   the additional drive both have a folder with the app ID of the same game.
 - **Solution:** Run Steam on the desktop with `-steamdeck` so that it also uses the drive

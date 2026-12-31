@@ -130,8 +130,8 @@ Choose the `Steam Big Picture` session on the login screen.
 
 ### Performance overlay (MangoHud) at the top right
 
-To show the performance overlay of SteamOS mode at the top right, create
-`~/.config/MangoHud/presets.conf` with the following content.
+The performance overlay of SteamOS mode is always at the top left. To show it at the top
+right, create `~/.config/MangoHud/presets.conf` with the following content.
 
 ```
 [preset 1]

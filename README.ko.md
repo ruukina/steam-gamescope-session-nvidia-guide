@@ -124,8 +124,8 @@ SteamOS 모드를 그대로 사용하는 이유는 [알려진 문제](KNOWN_ISSU
 
 ### 성능 표시기 (MangoHud) 우측 상단 정렬 설정
 
-SteamOS 모드 성능 표시기가 우측 상단에 나오게 하려면 `~/.config/MangoHud/presets.conf` 파일을
-다음 내용으로 작성합니다.
+SteamOS 모드 성능 표시기는 항상 좌측 상단에 나옵니다. 우측 상단에 나오게 하려면
+`~/.config/MangoHud/presets.conf` 파일을 다음 내용으로 작성합니다.
 
 ```
 [preset 1]

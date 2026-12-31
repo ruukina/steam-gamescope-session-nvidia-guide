@@ -4,13 +4,10 @@
 
 ## Steam 클라이언트는 gamescope 안에서 데스크톱 모드 성능 표시기를 보여주지 않는다
 
-Steam은 gamescope 안에서 데스크톱 모드 성능 표시기를 실행하지 않습니다. gamescope 세션에서도 `-gamepadui`만
-설정하면 데스크톱 모드의 Big Picture로 실행되므로 마찬가지입니다. 성능 표시기가 필요하면 `-steamos3`를 함께
-써서 SteamOS 모드 성능 표시기를 사용합니다.
-
-- **조건:** Steam을 gamescope 안에서 실행할 때
-- **증상:** 데스크톱 모드 성능 표시기를 켜도 나오지 않습니다. 표시 위치와 표시 항목 설정도 효과가
-  없습니다.
+- **조건:** Steam을 gamescope 안에서 실행할 때. gamescope 세션에서도 `-gamepadui`만 설정하면 데스크톱 모드의
+  Big Picture로 실행되므로 마찬가지입니다.
+- **증상:** 데스크톱 모드 성능 표시기("성능 모니터")를 켜도 나오지 않습니다. 표시 위치와 표시 항목 설정도
+  효과가 없습니다.
 - **원인:** 데스크톱 모드 성능 표시기는 Steam이 게임마다 따로 실행하는 오버레이 프로그램 `gameoverlayui`가
   그립니다. Steam 클라이언트는 이 프로그램을 시작하기 직전에 gamescope 환경인지 검사하고, 맞으면 시작하지
   않습니다. 검사에는 gamescope가 설정하는 환경변수 `GAMESCOPE_WAYLAND_DISPLAY`를 사용합니다.
@@ -21,7 +18,7 @@ Steam은 gamescope 안에서 데스크톱 모드 성능 표시기를 실행하�
   pgrep -a gameoverlayui
   ```
 
-- **해결:** Steam을 `-gamepadui -steamos3`로 실행하고 SteamOS 모드 성능 표시기를 사용합니다.
+- **해결:** Steam을 `-gamepadui -steamos3`로 실행하고 SteamOS 모드 성능 표시기("성능 오버레이")를 사용합니다.
   정상적으로 SteamOS 모드로 실행되었다면 `~/.local/share/Steam/logs/systemperfmanager.txt`에 다음 로그가
   남습니다.
 
@@ -36,13 +33,8 @@ Steam은 gamescope 안에서 데스크톱 모드 성능 표시기를 실행하�
 - **원인:** SteamOS 모드 성능 표시기는 `mangohud` 패키지의 `mangoapp`이 그립니다. `mangoapp`은 Steam이
   아니라 `gamescope-session-git`이 세션을 시작할 때 실행합니다. `mangohud`는 `gamescope-session-git`의
   선택 의존성이라 직접 설치해야 합니다.
-- **해결:** gamescope 세션과 `mangohud`를 설치합니다.
-
-  ```
-  yay -S gamescope-session-git gamescope-session-steam-git mangohud
-  ```
-
-  로그아웃한 뒤 로그인 화면에서 `Steam Big Picture` 세션을 선택해 Steam을 실행합니다.
+- **해결:** `mangohud`를 설치하고 gamescope 세션에서 Steam을 실행하면, 세션이 `mangoapp`을 함께 실행하므로 성능
+  표시기가 나옵니다. 적용 방법은 [가이드](README.ko.md#준비) 참고.
 
 ## SteamOS 모드 성능 표시기가 항상 좌측 상단에만 나온다
 
@@ -54,12 +46,13 @@ Steam은 gamescope 안에서 데스크톱 모드 성능 표시기를 실행하�
 - **해결:** `~/.config/MangoHud/presets.conf`에 `preset`별 위치를 적고 세션을 다시 시작합니다. 설정할
   내용은 [가이드](README.ko.md) 참고.
 
-## gamescope 세션에서 "데스크톱으로 전환"이 동작하지 않는다
+## gamescope 세션에서 "데스크톱 모드로 전환"이 동작하지 않는다
 
 - **조건:** gamescope 세션에서 Steam을 데스크톱 모드로 실행할 때
-- **증상:** 전원 메뉴에 "데스크톱으로 전환"이 보이지만, 선택해도 Steam과 세션이 끝나지 않습니다.
+- **증상:** 전원 메뉴에 "데스크톱 모드로 전환"이 보이지만, 선택해도 Steam과 세션이 끝나지 않습니다.
 - **원인:** Steam이 이 요청을 SteamOS 모드에서만 처리하는 것으로 보입니다.
-- **해결:** Steam을 `-gamepadui -steamos3`로 실행합니다.
+- **해결:** Steam을 `-gamepadui -steamos3`로 실행하면, SteamOS 모드에서 이 요청을 처리하므로 문제가 발생하지
+  않습니다.
 
 ## gamescope 세션과 데스크톱을 오갈 때마다 Steam 업데이트가 다시 설치된다
 
@@ -86,7 +79,7 @@ Steam은 gamescope 안에서 데스크톱 모드 성능 표시기를 실행하�
   - 모드를 전환하면 셰이더 캐시를 불필요하게 다시 받을 수 있습니다.
 - **원인:** Proton 데이터(`compatdata`)와 셰이더 캐시(`shadercache`)를 데스크톱 모드는 게임이 설치된 저장
   공간에, SteamOS 모드는 Steam이 설치된 저장 공간에 둡니다. 셰이더 캐시를 다시 받는 것은 Steam이 캐시의
-  버전을 위치별로 구분하지 않기 때문으로 보입니다.
+  버전을 저장 위치와 관계없이 게임마다 하나만 기록하기 때문입니다.
 - **확인 방법:** Steam이 설치된 저장 공간과 추가 저장 공간의 `steamapps/compatdata`에 같은 게임의 앱 ID 폴더가
   모두 있습니다.
 - **해결:** 데스크톱의 Steam도 Steam이 설치된 저장 공간을 사용하도록 `-steamdeck`과 함께 실행하면, 두 모드의
