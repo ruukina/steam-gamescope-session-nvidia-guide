@@ -177,15 +177,16 @@ NVIDIA GPU에서는 스크린샷 알림 같은 Steam 팝업 주위에 검은 사
 
 ### 데스크톱의 Steam 클라이언트 설정
 
-SteamOS 모드와 데스크톱 모드를 번갈아 쓸 때마다 업데이트 채널이 변경되어 Steam이 업데이트됩니다.
+SteamOS 모드와 데스크톱 모드를 번갈아 쓰면 업데이트 채널이 바뀌고 셰이더 캐시와 세이브의 저장 위치가 달라져,
+불필요한 다운로드가 발생하고 세이브가 나뉠 수 있습니다.
 
-다음과 같이 수행하여, 데스크톱의 Steam을 `-showallbetas` 옵션과 함께 실행합니다.
+다음과 같이 수행하여, 데스크톱의 Steam을 `-steamdeck` 옵션과 함께 실행합니다.
 
 `~/.local/bin/steam` 파일을 다음 내용으로 작성합니다.
 
 ```
 #!/bin/sh
-exec /usr/bin/steam -showallbetas "$@"
+exec /usr/bin/steam -steamdeck "$@"
 ```
 
 실행 권한을 주고, 앱 목록의 Steam 아이콘이 이 파일을 실행하게 합니다.
@@ -199,7 +200,7 @@ sed "s#^Exec=/usr/bin/steam#Exec=$HOME/.local/bin/steam#" /usr/share/application
 
 바탕화면 아이콘과 게임 바로가기는 `Exec`의 `steam`을 이 파일의 전체 경로로 바꿉니다.
 
-자세한 내용은 [알려진 문제](KNOWN_ISSUES.ko.md#gamescope-세션과-데스크톱을-오갈-때마다-steam-업데이트가-다시-설치된다) 참고.
+자세한 내용은 알려진 문제의 [업데이트](KNOWN_ISSUES.ko.md#gamescope-세션과-데스크톱을-오갈-때마다-steam-업데이트가-다시-설치된다)와 [저장 위치](KNOWN_ISSUES.ko.md#gamescope-세션과-데스크톱에서-게임-설정과-세이브가-따로-저장된다) 항목 참고.
 
 ### 로그인 화면(GDM)에서 세션을 먼저 고르는 확장 설치
 

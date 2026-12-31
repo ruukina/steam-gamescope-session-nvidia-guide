@@ -186,16 +186,17 @@ See [Known issues](KNOWN_ISSUES.md#black-rectangles-appear-around-steam-popups) 
 
 ### Steam client on the desktop
 
-Each time you switch between SteamOS mode and desktop mode, the update channel changes
-and Steam installs an update.
+Switching between SteamOS mode and desktop mode changes the update channel and the
+location of shader caches and saves. This can cause unnecessary downloads and separate
+saves for each mode.
 
-Follow these steps to run Steam on the desktop with the `-showallbetas` option.
+Follow these steps to run Steam on the desktop with the `-steamdeck` option.
 
 Create `~/.local/bin/steam` with the following content.
 
 ```
 #!/bin/sh
-exec /usr/bin/steam -showallbetas "$@"
+exec /usr/bin/steam -steamdeck "$@"
 ```
 
 Make it executable, and make the Steam icon in the application list run this file.
@@ -210,7 +211,7 @@ sed "s#^Exec=/usr/bin/steam#Exec=$HOME/.local/bin/steam#" /usr/share/application
 For desktop icons and game shortcuts, replace `steam` in the `Exec` line with the full path
 of this file.
 
-See [Known issues](KNOWN_ISSUES.md#steam-installs-its-update-again-when-switching-between-a-gamescope-session-and-the-desktop) for details.
+See the [update](KNOWN_ISSUES.md#steam-installs-its-update-again-when-switching-between-a-gamescope-session-and-the-desktop) and [data location](KNOWN_ISSUES.md#game-settings-and-saves-are-separate-in-a-gamescope-session-and-on-the-desktop) items in Known issues for details.
 
 ### Extension to choose the session first on the login screen (GDM)
 

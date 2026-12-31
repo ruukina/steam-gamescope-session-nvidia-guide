@@ -73,8 +73,26 @@ Steam은 gamescope 안에서 데스크톱 모드 성능 표시기를 실행하�
   Client beta changed from 'steamdeck_stable' to ''
   ```
 
-- **해결:** 데스크톱의 Steam도 `steamdeck_stable` 채널을 사용하도록 `-showallbetas`와 함께 실행하면, 업데이트 채널이
+- **해결:** 데스크톱의 Steam도 `steamdeck_stable` 채널을 사용하도록 `-steamdeck`과 함께 실행하면, 업데이트 채널이
   바뀌지 않아 문제가 발생하지 않습니다. 적용 방법은 [가이드](README.ko.md#데스크톱의-steam-클라이언트-설정) 참고.
+
+## gamescope 세션과 데스크톱에서 게임 설정과 세이브가 따로 저장된다
+
+- **조건:** gamescope 세션에서는 Steam을 SteamOS 모드로, 데스크톱에서는 데스크톱 모드로 쓰면서, Steam이
+  설치된 저장 공간이 아닌 추가 저장 공간에 게임을 설치했을 때
+- **증상:** 두 모드를 번갈아 쓰면 다음과 같은 문제가 발생합니다.
+  - Proton 게임의 설정과 세이브가 모드마다 달라집니다. Steam Cloud를 사용하는 게임은 모드를 바꿔 Steam을 켤
+    때 그 모드의 세이브가 업로드되어, Steam Cloud에 있던 더 최근의 세이브를 덮어쓰기도 합니다.
+  - 모드를 전환하면 셰이더 캐시를 불필요하게 다시 받을 수 있습니다.
+- **원인:** Proton 데이터(`compatdata`)와 셰이더 캐시(`shadercache`)를 데스크톱 모드는 게임이 설치된 저장
+  공간에, SteamOS 모드는 Steam이 설치된 저장 공간에 둡니다. 셰이더 캐시를 다시 받는 것은 Steam이 캐시의
+  버전을 위치별로 구분하지 않기 때문으로 보입니다.
+- **확인 방법:** Steam이 설치된 저장 공간과 추가 저장 공간의 `steamapps/compatdata`에 같은 게임의 앱 ID 폴더가
+  모두 있습니다.
+- **해결:** 데스크톱의 Steam도 Steam이 설치된 저장 공간을 사용하도록 `-steamdeck`과 함께 실행하면, 두 모드의
+  저장 위치가 같아 문제가 발생하지 않습니다. 적용 방법은 [가이드](README.ko.md#데스크톱의-steam-클라이언트-설정) 참고.
+- **관련 이슈:** [steam-for-linux #12030](https://github.com/ValveSoftware/steam-for-linux/issues/12030)
+  (`compatdata`를 항상 Steam이 설치된 곳에 저장하자는 요청)
 
 ## gamescope 세션에서 Steam으로 녹화 영상을 처음 재생하면 느리고 끊긴다
 

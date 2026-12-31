@@ -83,9 +83,31 @@ and use the performance overlay of SteamOS mode.
   Client beta changed from 'steamdeck_stable' to ''
   ```
 
-- **Solution:** Run Steam on the desktop with `-showallbetas` so that it also uses the
+- **Solution:** Run Steam on the desktop with `-steamdeck` so that it also uses the
   `steamdeck_stable` channel. The channel then stays the same, and the problem does not
   occur. See the [guide](README.md#steam-client-on-the-desktop) for the steps.
+
+## Game settings and saves are separate in a gamescope session and on the desktop
+
+- **Condition:** Steam is used in SteamOS mode in a gamescope session and in desktop mode
+  on the desktop, and games are installed on an additional drive instead of the drive
+  where Steam is installed.
+- **Symptom:** Switching between the two modes causes the following problems.
+  - Settings and saves of Proton games differ between the modes. For games that use Steam
+    Cloud, starting Steam in the other mode may upload the saves of that mode and overwrite
+    more recent saves in the cloud.
+  - Shader caches may be downloaded again unnecessarily after you switch.
+- **Cause:** Desktop mode keeps Proton data (`compatdata`) and shader caches
+  (`shadercache`) on the drive where the game is installed, while SteamOS mode keeps them
+  on the drive where Steam is installed. Shader caches seem to be downloaded again because
+  Steam does not track their versions separately for each location.
+- **How to check:** `steamapps/compatdata` on the drive where Steam is installed and on
+  the additional drive both have a folder with the app ID of the same game.
+- **Solution:** Run Steam on the desktop with `-steamdeck` so that it also uses the drive
+  where Steam is installed. Both modes then use the same location, and the problem does not
+  occur. See the [guide](README.md#steam-client-on-the-desktop) for the steps.
+- **Related issue:** [steam-for-linux #12030](https://github.com/ValveSoftware/steam-for-linux/issues/12030)
+  (a request to always store `compatdata` where Steam is installed)
 
 ## A recording is slow and choppy when played for the first time in a gamescope session
 
