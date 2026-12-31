@@ -88,7 +88,7 @@ Steam은 gamescope 안에서 데스크톱 모드 성능 표시기를 실행하�
 
 - **조건:** NVIDIA GPU에서 gamescope 세션을 쓸 때
 - **증상:** 게임 중 스크린샷 저장 알림 같은 Steam 팝업이 뜨면, 팝업보다 조금 넓은 영역이 검은 사각형으로
-  표시됩니다.
+  표시됩니다. 원래는 투명해야 하는 창의 여백입니다.
 - **원인:** NVIDIA 드라이버가 Xwayland에서 `GLX_EXT_texture_from_pixmap` 확장을 제공하지 않습니다. Steam은
   이 확장이 없으면 팝업을 투명도가 없는 창으로 그립니다.
 - **확인 방법:** `~/.local/share/Steam/logs/webhelper.txt`에 다음 로그가 있습니다. 일반 데스크톱에서
@@ -103,6 +103,7 @@ Steam은 gamescope 안에서 데스크톱 모드 성능 표시기를 실행하�
 - **해결:** NVIDIA 드라이버나 Steam의 수정이 필요합니다.
 - **우회책:** [steam-nvtfp](https://github.com/alessandrorebosio/steam-nvtfp)가 빠진 확장을 대신 제공합니다.
   소스를 받아 빌드하고 `LD_PRELOAD`로 Steam에 끼워 넣는 비공식 프로그램입니다. Steam이 업데이트되면
-  동작하지 않을 수 있으므로 사용에 주의가 필요합니다.
+  동작하지 않을 수 있고, 안티치트를 사용하는 게임에서는 문제가 될 수 있으므로 사용에 주의가 필요합니다.
+  적용 방법은 [가이드](README.ko.md#steam-팝업의-검은-사각형-없애기) 참고.
 - **관련 이슈:** [gamescope #2171](https://github.com/ValveSoftware/gamescope/issues/2171),
   [steam-for-linux #13372](https://github.com/ValveSoftware/steam-for-linux/issues/13372)

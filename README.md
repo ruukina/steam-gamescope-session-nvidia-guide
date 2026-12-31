@@ -158,6 +158,32 @@ position=top-right
 - `inherit` keeps the original items of the preset.
 - See [Known issues](KNOWN_ISSUES.md) for why the position cannot be changed in Steam.
 
+### Removing the black rectangles around Steam popups
+
+On NVIDIA GPUs, Steam popups such as the screenshot notification have a black rectangle
+around them.
+
+Follow these steps to load [steam-nvtfp](https://github.com/alessandrorebosio/steam-nvtfp), an unofficial
+program, into Steam.
+
+1. Download the source and build it.
+
+   ```
+   sudo pacman -S --needed vulkan-headers vulkan-icd-loader libglvnd mesa libxcb libx11 libxdamage libxfixes libxext
+   git clone -b v0.2.0 https://github.com/alessandrorebosio/steam-nvtfp.git
+   cd steam-nvtfp
+   make
+   cd ..
+   ```
+
+2. Change `CLIENTCMD` in `~/.config/gamescope-session-plus/sessions.d/steam` as follows.
+
+   ```
+   export CLIENTCMD="env LD_PRELOAD=/path/to/steam-nvtfp/build/steamwebhelper-nv-tfp-vk.so steam -gamepadui -steamos3 -cef-force-gpu -cef-disable-xcomposite-workaround"
+   ```
+
+See [Known issues](KNOWN_ISSUES.md#black-rectangles-appear-around-steam-popups) for cautions and details.
+
 ### Steam client on the desktop
 
 Each time you switch between SteamOS mode and desktop mode, the update channel changes

@@ -151,6 +151,30 @@ position=top-right
 - `inherit`는 그 `preset`의 원래 표시 항목을 그대로 쓴다는 뜻입니다.
 - Steam에서 위치를 바꿀 수 없는 원인은 [알려진 문제](KNOWN_ISSUES.ko.md) 참고.
 
+### Steam 팝업의 검은 사각형 없애기
+
+NVIDIA GPU에서는 스크린샷 알림 같은 Steam 팝업 주위에 검은 사각형이 보입니다.
+
+다음과 같이 수행하여, 비공식 프로그램인 [steam-nvtfp](https://github.com/alessandrorebosio/steam-nvtfp)를 Steam에 끼워 넣습니다.
+
+1. 소스를 받아 빌드합니다.
+
+   ```
+   sudo pacman -S --needed vulkan-headers vulkan-icd-loader libglvnd mesa libxcb libx11 libxdamage libxfixes libxext
+   git clone -b v0.2.0 https://github.com/alessandrorebosio/steam-nvtfp.git
+   cd steam-nvtfp
+   make
+   cd ..
+   ```
+
+2. `~/.config/gamescope-session-plus/sessions.d/steam`의 `CLIENTCMD`를 다음과 같이 바꿉니다.
+
+   ```
+   export CLIENTCMD="env LD_PRELOAD=/path/to/steam-nvtfp/build/steamwebhelper-nv-tfp-vk.so steam -gamepadui -steamos3 -cef-force-gpu -cef-disable-xcomposite-workaround"
+   ```
+
+주의사항과 자세한 내용은 [알려진 문제](KNOWN_ISSUES.ko.md#steam-팝업-주위에-검은-사각형이-보인다) 참고.
+
 ### 데스크톱의 Steam 클라이언트 설정
 
 SteamOS 모드와 데스크톱 모드를 번갈아 쓸 때마다 업데이트 채널이 변경되어 Steam이 업데이트됩니다.

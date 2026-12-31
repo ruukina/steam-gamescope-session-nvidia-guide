@@ -101,7 +101,8 @@ and use the performance overlay of SteamOS mode.
 
 - **Condition:** A gamescope session is used on an NVIDIA GPU.
 - **Symptom:** When a Steam popup such as the screenshot notification appears during a
-  game, an area slightly larger than the popup is shown as a black rectangle.
+  game, an area slightly larger than the popup is shown as a black rectangle. It is the
+  margin of the window, which is meant to be transparent.
 - **Cause:** The NVIDIA driver does not provide the `GLX_EXT_texture_from_pixmap` extension
   in Xwayland. Without it, Steam draws popups in windows that have no transparency.
 - **How to check:** `~/.local/share/Steam/logs/webhelper.txt` has the following log. Steam
@@ -116,6 +117,7 @@ and use the performance overlay of SteamOS mode.
 - **Solution:** A fix in the NVIDIA driver or Steam is needed.
 - **Workaround:** [steam-nvtfp](https://github.com/alessandrorebosio/steam-nvtfp) provides the missing extension. It is an unofficial program
   that you build from source and load into Steam with `LD_PRELOAD`. Use it with care, as a
-  Steam update can break it.
+  Steam update can break it and it may cause problems in games that use anti-cheat software.
+  See the [guide](README.md#removing-the-black-rectangles-around-steam-popups) for the steps.
 - **Related issues:** [gamescope #2171](https://github.com/ValveSoftware/gamescope/issues/2171),
   [steam-for-linux #13372](https://github.com/ValveSoftware/steam-for-linux/issues/13372)
