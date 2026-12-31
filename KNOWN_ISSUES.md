@@ -83,26 +83,9 @@ and use the performance overlay of SteamOS mode.
   Client beta changed from 'steamdeck_stable' to ''
   ```
 
-- **Solution:** Run Steam on the desktop with `-showallbetas` to keep the
-  `steamdeck_stable` channel. Create a script that adds the option, `~/.local/bin/steam`,
-  with the following content.
-
-  ```
-  #!/bin/sh
-  exec /usr/bin/steam -showallbetas "$@"
-  ```
-
-  Make it executable, and make the Steam icon in the application list run this script.
-
-  ```
-  chmod +x ~/.local/bin/steam
-  mkdir -p ~/.local/share/applications
-  sed "s#^Exec=/usr/bin/steam#Exec=$HOME/.local/bin/steam#" /usr/share/applications/steam.desktop \
-    > ~/.local/share/applications/steam.desktop
-  ```
-
-  For desktop icons and game shortcuts, replace `steam` in the `Exec` line with the full
-  path of the script.
+- **Solution:** Run Steam on the desktop with `-showallbetas` so that it also uses the
+  `steamdeck_stable` channel. The channel then stays the same, and the problem does not
+  occur. See the [guide](README.md#steam-client-on-the-desktop) for the steps.
 
 ## A recording is slow and choppy when played for the first time in a gamescope session
 

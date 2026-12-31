@@ -73,24 +73,8 @@ Steam은 gamescope 안에서 데스크톱 모드 성능 표시기를 실행하�
   Client beta changed from 'steamdeck_stable' to ''
   ```
 
-- **해결:** 데스크톱의 Steam을 `-showallbetas`로 실행해 `steamdeck_stable` 채널을 유지합니다. 옵션을
-  붙이는 스크립트 `~/.local/bin/steam`을 다음 내용으로 작성합니다.
-
-  ```
-  #!/bin/sh
-  exec /usr/bin/steam -showallbetas "$@"
-  ```
-
-  실행 권한을 주고, 앱 목록의 Steam 아이콘이 이 스크립트를 실행하게 합니다.
-
-  ```
-  chmod +x ~/.local/bin/steam
-  mkdir -p ~/.local/share/applications
-  sed "s#^Exec=/usr/bin/steam#Exec=$HOME/.local/bin/steam#" /usr/share/applications/steam.desktop \
-    > ~/.local/share/applications/steam.desktop
-  ```
-
-  바탕화면 아이콘과 게임 바로가기는 `Exec`의 `steam`을 스크립트의 전체 경로로 바꿉니다.
+- **해결:** 데스크톱의 Steam도 `steamdeck_stable` 채널을 사용하도록 `-showallbetas`와 함께 실행하면, 업데이트 채널이
+  바뀌지 않아 문제가 발생하지 않습니다. 적용 방법은 [가이드](README.ko.md#데스크톱의-steam-클라이언트-설정) 참고.
 
 ## gamescope 세션에서 Steam으로 녹화 영상을 처음 재생하면 느리고 끊긴다
 

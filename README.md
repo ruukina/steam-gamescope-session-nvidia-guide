@@ -160,20 +160,31 @@ position=top-right
 
 ### Steam client on the desktop
 
-SteamOS mode and desktop mode use different update channels, so Steam installs its
-update again each time you switch between them. To prevent this, make desktop mode use
-the channel of SteamOS mode as well. Create `~/.local/bin/steam` with the following
-content and make it executable.
+Each time you switch between SteamOS mode and desktop mode, the update channel changes
+and Steam installs an update.
+
+Follow these steps to run Steam on the desktop with the `-showallbetas` option.
+
+Create `~/.local/bin/steam` with the following content.
 
 ```
 #!/bin/sh
 exec /usr/bin/steam -showallbetas "$@"
 ```
 
-In the `Exec` lines of the application list, desktop icons and game shortcuts, replace
-`steam` with the full path of this file.
+Make it executable, and make the Steam icon in the application list run this file.
 
-See [Known issues](KNOWN_ISSUES.md) for details.
+```
+chmod +x ~/.local/bin/steam
+mkdir -p ~/.local/share/applications
+sed "s#^Exec=/usr/bin/steam#Exec=$HOME/.local/bin/steam#" /usr/share/applications/steam.desktop \
+  > ~/.local/share/applications/steam.desktop
+```
+
+For desktop icons and game shortcuts, replace `steam` in the `Exec` line with the full path
+of this file.
+
+See [Known issues](KNOWN_ISSUES.md#steam-installs-its-update-again-when-switching-between-a-gamescope-session-and-the-desktop) for details.
 
 ### Extension to choose the session first on the login screen (GDM)
 

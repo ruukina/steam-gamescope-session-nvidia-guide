@@ -153,18 +153,29 @@ position=top-right
 
 ### 데스크톱의 Steam 클라이언트 설정
 
-SteamOS 모드와 데스크톱 모드는 사용하는 업데이트 채널이 다릅니다. 따라서 두 모드를 번갈아 쓰면 바꿀 때마다
-Steam 업데이트가 다시 설치됩니다. 데스크톱 모드도 SteamOS 모드의 채널을 쓰게 하면 이를 방지할 수 있습니다.
-`~/.local/bin/steam` 파일을 다음 내용으로 작성하고 실행 권한을 줍니다.
+SteamOS 모드와 데스크톱 모드를 번갈아 쓸 때마다 업데이트 채널이 변경되어 Steam이 업데이트됩니다.
+
+다음과 같이 수행하여, 데스크톱의 Steam을 `-showallbetas` 옵션과 함께 실행합니다.
+
+`~/.local/bin/steam` 파일을 다음 내용으로 작성합니다.
 
 ```
 #!/bin/sh
 exec /usr/bin/steam -showallbetas "$@"
 ```
 
-앱 목록, 바탕화면, 게임 바로가기의 `Exec`에서 `steam`을 이 파일의 전체 경로로 바꿉니다.
+실행 권한을 주고, 앱 목록의 Steam 아이콘이 이 파일을 실행하게 합니다.
 
-자세한 내용은 [알려진 문제](KNOWN_ISSUES.ko.md) 참고.
+```
+chmod +x ~/.local/bin/steam
+mkdir -p ~/.local/share/applications
+sed "s#^Exec=/usr/bin/steam#Exec=$HOME/.local/bin/steam#" /usr/share/applications/steam.desktop \
+  > ~/.local/share/applications/steam.desktop
+```
+
+바탕화면 아이콘과 게임 바로가기는 `Exec`의 `steam`을 이 파일의 전체 경로로 바꿉니다.
+
+자세한 내용은 [알려진 문제](KNOWN_ISSUES.ko.md#gamescope-세션과-데스크톱을-오갈-때마다-steam-업데이트가-다시-설치된다) 참고.
 
 ### 로그인 화면(GDM)에서 세션을 먼저 고르는 확장 설치
 
